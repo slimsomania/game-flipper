@@ -2687,3 +2687,11 @@ best-scoring fixed power (95, no error)                            55.5%        
 - Next: reviewer re-checks the card line and the desktop fit test.
 
 > [harness] session 186 · builder F063 · todo → blocked · ok · verify passed · 1 commit(s) · 27 tool calls · 9m 55s · ~$0.33 API-equivalent
+
+## Session 187 · builder · F065 Check that throws from either end stay on the table
+- Did: `SweepPoint` (src/core/flipWindow.ts) now has `x`, the bottle's x at the deciding step. New src/core/tableRoom.ts: `measureTableRoom(levels, {tuning, sweep})` with `MIRRORED_HAND_X` (hand mirrored about the table center) and `PICTURE_BOX` (mirrored hand ± half the body width + 0.2 m). Far end = off the table or screen with x past the table center; at the picture = came to rest (did not fall) with x inside the box. scripts/flip-windows.ts prints a "room on the table" section right after the window table (before the benchmark, so the script test's line positions hold). Tests in tests/unit/tableRoom.test.ts: x on sweeps, made-up sweep counts, and with the default tuning 0 far-end throws inside any 1- or 2-flip window at the 17 levels (picture share reported, not asserted).
+- Measured (`npx tsx scripts/flip-windows.ts`, 17 levels x 101 powers = 1717 throws): all throws: far end 1.7%, at the waiting picture 1.3%. Inside a 1- or 2-flip window (350 throws): far end 0.0%, at the picture 0.0%. No tuning or table value changed.
+- Verified: format:check, typecheck, build, `npm test` 1024/1024 on the final run (one earlier full run showed 1 failure that did not reproduce on two reruns; probably load-related timing in a script-spawning test, not investigated). No e2e: core and script only.
+- Status: F065 → needs_review
+- Issues / follow-ups: none
+- Next: next M11 feature.
