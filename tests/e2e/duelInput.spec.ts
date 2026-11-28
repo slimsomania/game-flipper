@@ -41,7 +41,8 @@ test('Player 2 throws with the mouse at the right-hand bottle, with the same pow
   await dragInPage(page, { at: await handPoint(page, true), ...push });
   const second = (await gameState(page)).lastThrow!;
   expect(second.source).toBe('mouse');
-  expect(second.power).toBe(first.power);
+  // Mirroring x rounds in the last digits, so compare to a tolerance, not bit for bit.
+  expect(second.power).toBeCloseTo(first.power, 6);
 });
 
 test("keys and the wheel set and throw Player 2's power", async ({ page }) => {

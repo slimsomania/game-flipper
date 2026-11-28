@@ -2634,3 +2634,10 @@ best-scoring fixed power (95, no error)                            55.5%        
 - Next: F063 (the Title's 1 Player / 2 Players buttons); a duel starts today only through `startScene('Game', { players: 2 })`.
 
 > [harness] session 180 · builder F062 · todo → todo · ok · verify FAILED · 1 commit(s) · 38 tool calls · 5m 53s · ~$0.63 API-equivalent
+
+## Session 181 · builder · F062 Let every input play the active side
+- Did: fixed the failed verify gate. tests/e2e/duelInput.spec.ts compared Player 2's mouse power with Player 1's using `toBe`. Mirroring x changes the last digits (75.3333333333335 vs 75.33333333333333), so it now uses `toBeCloseTo(first.power, 6)`. The test was too strict, not the code wrong. No source change.
+- Verified: prettier check on the spec; `npx playwright test tests/e2e/duelInput.spec.ts --project=desktop`: 3/3 pass. The harness's full run had everything else green (447 passed).
+- Status: F062 → needs_review
+- Issues / follow-ups: none
+- Next: F063 (the Title's 1 Player / 2 Players buttons).
