@@ -2660,3 +2660,10 @@ best-scoring fixed power (95, no error)                            55.5%        
 - Next: the next M11 feature (the duel summary and Play again).
 
 > [harness] session 183 · builder F063 · todo → todo · ok · verify FAILED · 1 commit(s) · 73 tool calls · 10m 49s · ~$0.78 API-equivalent
+
+## Session 184 · builder · F063 Put the 1 Player and 2 Players buttons on the Title
+- Did: fixed the only failing gate test. `tests/e2e/keyHintsDesktop.spec.ts` (Title) expected the old hint 'or press Enter or Space'. The Title hint now reads 'or press Enter or Space for 1 Player' (design change: Enter and Space start 1 Player), so I changed the expected text. The assertion is not weakened: it still checks the exact hint. The Summary hint is unchanged.
+- Verified: `npx playwright test tests/e2e/keyHintsDesktop.spec.ts --project=desktop` 3/3; prettier check on the file. The rest of the verify tail (456 passed) was already green.
+- Status: F063 → needs_review
+- Issues / follow-ups: none
+- Next: reviewer should check the Title snaps at 1280x720 and --phone for the two buttons.
