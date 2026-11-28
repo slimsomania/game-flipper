@@ -2632,3 +2632,5 @@ best-scoring fixed power (95, no error)                            55.5%        
 - Status: F062 → needs_review
 - Issues / follow-ups: none. In the phone spec `lastThrow` still holds Player 1's throw on Player 2's turn, so "changes nothing" compares it with the earlier value.
 - Next: F063 (the Title's 1 Player / 2 Players buttons); a duel starts today only through `startScene('Game', { players: 2 })`.
+
+> [harness] session 180 · builder F062 · todo → todo · ok · verify FAILED · 1 commit(s) · 38 tool calls · 5m 53s · ~$0.63 API-equivalent
