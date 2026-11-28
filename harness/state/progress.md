@@ -2658,3 +2658,5 @@ best-scoring fixed power (95, no error)                            55.5%        
 - Status: F063 → needs_review
 - Issues / follow-ups: existing tests that looked for the 'Play' text now look for '1 Player' (the design changed); touchText/titleScreen unit tests updated for the new key hint. Other specs still click `TITLE_LAYOUT.play`, which is the 1 Player button. The summary hint on the Summary screen is unchanged.
 - Next: the next M11 feature (the duel summary and Play again).
+
+> [harness] session 183 · builder F063 · todo → todo · ok · verify FAILED · 1 commit(s) · 73 tool calls · 10m 49s · ~$0.78 API-equivalent
