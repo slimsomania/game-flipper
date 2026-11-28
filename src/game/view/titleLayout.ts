@@ -9,8 +9,10 @@ export const TITLE_LAYOUT = {
   nameY: 180,
   /** Font size of the game's name. */
   nameSize: 140,
-  /** `x`, `y` are the middle of the face when it isn't pressed. */
-  play: { x: GAME_WIDTH / 2, y: 360, width: 360, height: 96 },
+  /** 1 Player: `x`, `y` are the middle of the face when it isn't pressed (the key `play` is kept). */
+  play: { x: GAME_WIDTH / 2 - 190, y: 360, width: 340, height: 96 },
+  /** 2 Players, beside 1 Player with a 40 px gap. */
+  twoPlayers: { x: GAME_WIDTH / 2 + 190, y: 360, width: 340, height: 96 },
   startHintY: 448,
   /** How to play: a smaller button under the key hint; its hit area is 88 game px tall. */
   howTo: { x: GAME_WIDTH / 2, y: 518, width: 300, height: 64, hitWidth: 300, hitHeight: 88 },

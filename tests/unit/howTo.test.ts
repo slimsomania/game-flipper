@@ -40,6 +40,15 @@ describe('howToTexts', () => {
     expect(lines[lines.length - 1]).toBe('Created and designed by Vlas');
   });
 
+  it('both modes have the two-player line, after the streak and before the credit', () => {
+    for (const kind of ['keyboard', 'touch'] as const) {
+      const { lines } = howToTexts(kind);
+      expect(lines[5]).toMatch(/2 Players/);
+      expect(lines[5]).toMatch(/turns/);
+      expect(lines[lines.length - 1]).toBe('Created and designed by Vlas');
+    }
+  });
+
   it('the two kinds differ only in the controls line', () => {
     const k = howToTexts('keyboard').lines;
     const t = howToTexts('touch').lines;
@@ -85,7 +94,11 @@ describe('how to play layout', () => {
       expect(box.right - box.left).toBeGreaterThanOrEqual(88);
       expect(box.bottom - box.top).toBeGreaterThanOrEqual(88);
     }
-    const others = [hitBox(TITLE_LAYOUT.play), hitBox(MUTE_BUTTON)];
+    const others = [
+      hitBox(TITLE_LAYOUT.play),
+      hitBox(TITLE_LAYOUT.twoPlayers),
+      hitBox(MUTE_BUTTON),
+    ];
     for (const other of others) expect(overlap(howTo, other)).toBe(false);
   });
 });

@@ -11,7 +11,7 @@ import { TITLE_LAYOUT } from '../../src/game/view/titleLayout';
 const MIN = 88;
 
 const screens: Record<string, Record<string, HitSource>> = {
-  title: { play: TITLE_LAYOUT.play, mute: MUTE_BUTTON },
+  title: { play: TITLE_LAYOUT.play, twoPlayers: TITLE_LAYOUT.twoPlayers, mute: MUTE_BUTTON },
   play: { pause: PAUSE_BUTTON, mute: MUTE_BUTTON },
   pause: {
     resume: PAUSE_LAYOUT.resume,

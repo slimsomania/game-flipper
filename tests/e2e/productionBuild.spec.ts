@@ -36,7 +36,7 @@ test('with ?testhooks: Title shows, Play starts a round, and a Space throw reach
   const errors = await openTitle(page, '?testhooks&seed=7');
   expect(await page.evaluate(() => window.__FLIPPER__!.info().dev)).toBe(false);
   expect(await page.evaluate(() => window.__FLIPPER__!.activeScenes())).toEqual(['Title']);
-  expect(await visibleTexts(page)).toContain('Play');
+  expect(await visibleTexts(page)).toContain('1 Player');
 
   const at = await gamePoint(page, TITLE_LAYOUT.play.x, TITLE_LAYOUT.play.y);
   await page.mouse.click(at.x, at.y);

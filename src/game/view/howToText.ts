@@ -29,6 +29,7 @@ export function howToTexts(kind: InputKind = 'keyboard'): HowToTexts {
       'The more water in the bottle, the heavier it is, so it needs more power.',
       'Scoring: 1 point for a single flip, 2 for a double, 3 for a triple and 5 for landing on the cap. A round is 10 throws, and your best score is saved.',
       'The streak counts landings in a row, but gives no points.',
+      'Two players? Pick 2 Players on the title and take turns on one device.',
       HOW_TO_CREDIT,
     ],
   };

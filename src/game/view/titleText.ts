@@ -4,7 +4,10 @@ import type { InputKind } from '../inputKind';
 export interface TitleTexts {
   /** The game's name. */
   name: string;
+  /** The 1 Player button (the game as before). */
   playLabel: string;
+  /** The 2 Players button (a duel). */
+  twoPlayersLabel: string;
   howToLabel: string;
   /** Under the Play button: the keys that do the same thing; null on a touch device (no keys). */
   startHint: string | null;
@@ -26,9 +29,10 @@ export function titleTexts(best: number, kind: InputKind = 'keyboard'): TitleTex
   const touch = kind === 'touch';
   return {
     name: 'Flipsy',
-    playLabel: 'Play',
+    playLabel: '1 Player',
+    twoPlayersLabel: '2 Players',
     howToLabel: 'How to play',
-    startHint: touch ? null : 'or press Enter or Space',
+    startHint: touch ? null : 'or press Enter or Space for 1 Player',
     bestLine: `Best: ${best}`,
     creditLine: 'Created and designed by Vlas',
     controlsHint: touch

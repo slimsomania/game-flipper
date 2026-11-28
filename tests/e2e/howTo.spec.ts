@@ -29,7 +29,7 @@ async function open(page: Page): Promise<string[]> {
 async function expectTitleShowing(page: Page): Promise<void> {
   await expectOpen(page, false);
   await expect.poll(() => activeScenes(page)).toEqual(['Title']);
-  expect(await visibleTexts(page)).toContain('Play');
+  expect(await visibleTexts(page)).toContain('1 Player');
 }
 
 async function expectPlayStarts(page: Page): Promise<void> {

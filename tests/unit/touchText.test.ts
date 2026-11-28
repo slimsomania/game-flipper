@@ -17,7 +17,7 @@ describe('wording by input kind (F043)', () => {
   it('the title keeps the keyboard and mouse wording by default and for "keyboard"', () => {
     for (const texts of [titleTexts(3), titleTexts(3, 'keyboard')]) {
       expect(texts.controlsHint).toContain('Space: throw');
-      expect(texts.startHint).toBe('or press Enter or Space');
+      expect(texts.startHint).toBe('or press Enter or Space for 1 Player');
     }
   });
 

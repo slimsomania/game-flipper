@@ -1394,9 +1394,9 @@
         "F062",
         "F057"
       ],
-      "status": "todo",
+      "status": "needs_review",
       "attempts": 0,
-      "notes": "Assumptions: the 2 Players button has no key of its own (Enter and Space stay 1 Player) (decided by the human 2026-11-28). The How to play card now mentions the two-player mode (design update 2026-11-28).",
+      "notes": "Assumptions: the 2 Players button has no key of its own (Enter and Space stay 1 Player) (decided by the human 2026-11-28). The How to play card now mentions the two-player mode (design update 2026-11-28). Built: 1 Player and 2 Players side by side in titleLayout.ts, TitleScene starts Game with players 1 or 2, two-player line in howToText. Verified by unit tests, e2e twoPlayerButtons (desktop and phone), title, howTo, thumb, and snaps.",
       "review_feedback": ""
     },
     {

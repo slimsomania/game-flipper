@@ -72,6 +72,7 @@ type Screen = keyof typeof setups;
 /** What each button does, as a check that waits for it. */
 const effects: Record<string, (page: Page, mutedBefore: boolean) => Promise<void>> = {
   playButton: (page) => expect.poll(() => activeScenes(page)).toEqual(['Game']),
+  twoPlayersButton: (page) => expect.poll(() => activeScenes(page)).toEqual(['Game']),
   howToButton: (page) =>
     expect.poll(() => page.evaluate(() => window.__FLIPPER__!.howToOpen())).toBe(true),
   pauseButton: (page) => expect.poll(() => paused(page)).not.toBe(undefined),
@@ -89,7 +90,7 @@ const pauseEffect = (screen: Screen) => (page: Page) =>
   expect.poll(() => paused(page)).toBe(screen === 'play');
 
 const expected: Record<Screen, string[]> = {
-  title: ['playButton', 'howToButton', 'muteButton', 'fullscreenButton'],
+  title: ['playButton', 'twoPlayersButton', 'howToButton', 'muteButton', 'fullscreenButton'],
   play: ['pauseButton', 'muteButton', 'fullscreenButton'],
   pause: [
     'pauseButton',

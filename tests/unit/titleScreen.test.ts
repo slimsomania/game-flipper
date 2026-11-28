@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { GAME_HEIGHT, GAME_WIDTH } from '../../src/core/constants';
-import { BUTTON_LIP } from '../../src/game/view/buttonView';
+import { BUTTON_LIP, hitBox } from '../../src/game/view/buttonView';
 import { MUTE_BUTTON } from '../../src/game/view/muteLayout';
 import { TITLE_LAYOUT } from '../../src/game/view/titleLayout';
 import { titleTexts } from '../../src/game/view/titleText';
@@ -9,9 +9,10 @@ describe('titleTexts', () => {
   it('words the screen as the design does: name, Play, the best score, the controls', () => {
     expect(titleTexts(14)).toEqual({
       name: 'Flipsy',
-      playLabel: 'Play',
+      playLabel: '1 Player',
+      twoPlayersLabel: '2 Players',
       howToLabel: 'How to play',
-      startHint: 'or press Enter or Space',
+      startHint: 'or press Enter or Space for 1 Player',
       bestLine: 'Best: 14',
       creditLine: 'Created and designed by Vlas',
       controlsHint: 'Up/Down or wheel: power · Space: throw · or grab the bottle and push up',
@@ -32,14 +33,15 @@ describe('titleTexts', () => {
     }
   });
 
-  it('says that Enter and Space also start a round', () => {
+  it('says that Enter and Space start 1 Player', () => {
+    expect(titleTexts(0).startHint).toContain('1 Player');
     expect(titleTexts(0).startHint).toContain('Enter');
     expect(titleTexts(0).startHint).toContain('Space');
   });
 });
 
 describe('TITLE_LAYOUT', () => {
-  const { play } = TITLE_LAYOUT;
+  const { play, twoPlayers } = TITLE_LAYOUT;
   /** Top and bottom of each row: text rows by their font size, the button with its lip. */
   const rows = [
     {
@@ -47,7 +49,11 @@ describe('TITLE_LAYOUT', () => {
       top: TITLE_LAYOUT.nameY - TITLE_LAYOUT.nameSize * 0.6,
       bottom: TITLE_LAYOUT.nameY + TITLE_LAYOUT.nameSize * 0.6,
     },
-    { name: 'play', top: play.y - play.height / 2, bottom: play.y + play.height / 2 + BUTTON_LIP },
+    {
+      name: 'buttons',
+      top: Math.min(play.y, twoPlayers.y) - play.height / 2,
+      bottom: Math.max(play.y, twoPlayers.y) + play.height / 2 + BUTTON_LIP,
+    },
     { name: 'startHint', top: TITLE_LAYOUT.startHintY - 14, bottom: TITLE_LAYOUT.startHintY + 14 },
     {
       name: 'howTo',
@@ -71,8 +77,24 @@ describe('TITLE_LAYOUT', () => {
     expect(TITLE_LAYOUT.creditSize).toBeLessThan(40);
   });
 
-  it('centers the Play button on the canvas', () => {
-    expect(play.x).toBe(GAME_WIDTH / 2);
+  it('puts 1 Player and 2 Players side by side, centered on the canvas as a pair', () => {
+    expect(play.x).toBeLessThan(twoPlayers.x);
+    expect(play.x + twoPlayers.x).toBe(GAME_WIDTH);
+    expect(play.y).toBe(twoPlayers.y);
+  });
+
+  it('gives both buttons hit areas of at least 88x88 that do not overlap each other or the corner buttons', () => {
+    const a = hitBox(play);
+    const b = hitBox(twoPlayers);
+    for (const box of [a, b]) {
+      expect(box.right - box.left).toBeGreaterThanOrEqual(88);
+      expect(box.bottom - box.top).toBeGreaterThanOrEqual(88);
+    }
+    expect(a.right).toBeLessThan(b.left);
+    const mute = hitBox(MUTE_BUTTON);
+    for (const box of [a, b]) {
+      expect(box.right <= mute.left || box.bottom <= mute.top).toBe(true);
+    }
   });
 
   it('stacks the rows in reading order with a clear gap, nothing overlapping', () => {

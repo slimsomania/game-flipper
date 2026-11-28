@@ -36,6 +36,7 @@ export class TitleScene extends Phaser.Scene {
       titleTexts(saveStore().load().best, detectInputKind()),
       (pointer) => this.play(pointer),
       () => this.openHowTo(),
+      (pointer) => this.play(pointer, 2),
     );
     createMuteControl(this);
     createFullscreenControl(this);
@@ -63,11 +64,11 @@ export class TitleScene extends Phaser.Scene {
   }
 
   /** Start a round: the Game scene replaces this one. */
-  private play(pointer?: Phaser.Input.Pointer): void {
+  private play(pointer?: Phaser.Input.Pointer, players: 1 | 2 = 1): void {
     if (this.starting) return;
     this.starting = true;
     if (pointer?.wasTouch) requestPhoneFullscreen(); // inside the tap, which the browser needs
     // The first Play in this browser opens the How to play card over throw 1 (the Game scene does it).
-    this.scene.start('Game', { showHowTo: !saveStore().load().seenHowTo });
+    this.scene.start('Game', { showHowTo: !saveStore().load().seenHowTo, players });
   }
 }
