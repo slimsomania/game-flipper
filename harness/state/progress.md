@@ -2667,3 +2667,5 @@ best-scoring fixed power (95, no error)                            55.5%        
 - Status: F063 → needs_review
 - Issues / follow-ups: none
 - Next: reviewer should check the Title snaps at 1280x720 and --phone for the two buttons.
+
+> [harness] session 184 · builder F063 · todo → needs_review · ok · verify passed · 1 commit(s) · 8 tool calls · 40s · ~$0.18 API-equivalent
