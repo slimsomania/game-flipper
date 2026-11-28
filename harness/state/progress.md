@@ -2676,3 +2676,5 @@ best-scoring fixed power (95, no error)                            55.5%        
 - Problems: (1) The card's two-player line ("Two players? Pick 2 Players on the title and take turns on one device.") leaves out three of the four points in the design's section 6 line: each pair of throws gets the same water, the waiting side is grayed out, and the most points after 10 throws each wins. The feature asks for the design's line, and fitting it on the card is the hard part, which the short line avoids. (2) The unit test checks the line only for /2 Players/ and /turns/, and only the phone project checks in e2e that the card's texts fit inside the card; add the same check on desktop.
 - Notes for later: The Title part (layout, buttons, keys, first-play card, phone fullscreen) meets its criteria and needs no change. The unit test checks the buttons' hit areas against the mute button only; the fullscreen button is further right in the same row, so it is covered implicitly.
 
+
+> [harness] session 185 · reviewer F063 · needs_review → todo · ok · 1 commit(s) · 28 tool calls · 8m 18s · ~$1.07 API-equivalent
