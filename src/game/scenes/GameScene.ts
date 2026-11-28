@@ -28,7 +28,7 @@ import { createPauseButton } from '../view/pauseButtonView';
 import { createPowerBarView, type PowerBarView } from '../view/powerBarView';
 import { createReplayLabelView, type ReplayLabelView } from '../view/replayLabelView';
 import { createResultView, type ResultView } from '../view/resultView';
-import { mirrorMeters, viewPose } from '../view/mirror';
+import { mirrorMeters, mirrorX, viewPose } from '../view/mirror';
 import { createTableView } from '../view/tableView';
 import type { HowToData } from './HowToScene';
 import type { PauseData } from './PauseScene';
@@ -216,6 +216,7 @@ export class GameScene extends Phaser.Scene {
     this.resultView.update(snapshot.outcome, snapshot.resultSteps);
     this.hudView.update(snapshot);
     const pointer = this.input.activePointer;
-    this.cursorView.update(snapshot.dragging, this.sim.mouse.canGrab(pointer.x, pointer.y));
+    const pointerX = mirrored ? mirrorX(pointer.x) : pointer.x;
+    this.cursorView.update(snapshot.dragging, this.sim.mouse.canGrab(pointerX, pointer.y));
   }
 }

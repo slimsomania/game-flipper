@@ -2625,3 +2625,10 @@ best-scoring fixed power (95, no error)                            55.5%        
 - Notes for later: (1) On a high throw the off-screen marker (depth above the HUD) sits on top of the banner text at the top centre, covering a letter or two while the bottle is above the screen; not text, so outside the criterion, but a later polish could nudge the marker below the banner or the banner aside. (2) No test checks that the picture is drawn behind the live bottle; it holds by creation order only. (3) The "same path" e2e is near-trivially true since the picture is a plain Image; fine as a guard. (4) The unit layout test uses estimated text boxes (0.62 em width); the real ones are measured only in the phone spec.
 
 > [harness] session 179 · reviewer F061 · needs_review → done · ok · 1 commit(s) · 24 tool calls · 4m 15s · ~$0.81 API-equivalent
+
+## Session 180 · builder · F062 Let every input play the active side
+- Did: `Simulation.activeSide` (1 in solo). `src/game/gameInput.ts` mirrors the pointer's x on Player 2's turn (`simX`) for the bar-touch test, grab, drag (also the coalesced samples) and release; `GameScene.draw` mirrors it for the cursor's `canGrab`. `powerBarLayout.ts` exports `BAR_TOUCH_MIRRORED`. The waiting side needs no extra code: its bottle and bar lie outside the active side's grab and touch areas.
+- Verified: format:check, typecheck, build, `npm test` (1018 pass, 84 files, new tests/unit/mirroredBar.test.ts). E2E new tests/e2e/duelInput.spec.ts (3, desktop) and tests/e2e/phone/duelInput.spec.ts (3), plus duelMirror, mouse, mouseNothing, powerBarMouse, phone powerBarTouch, fingerPush and tap: all pass. No snap: no visual change.
+- Status: F062 → needs_review
+- Issues / follow-ups: none. In the phone spec `lastThrow` still holds Player 1's throw on Player 2's turn, so "changes nothing" compares it with the earlier value.
+- Next: F063 (the Title's 1 Player / 2 Players buttons); a duel starts today only through `startScene('Game', { players: 2 })`.

@@ -1371,9 +1371,9 @@
       "depends_on": [
         "F061"
       ],
-      "status": "todo",
+      "status": "needs_review",
       "attempts": 0,
-      "notes": "",
+      "notes": "gameInput.ts mirrors the pointer's x (simX, using the new Simulation.activeSide) before the bar-touch test, grab, drag and release; GameScene's cursor uses the same rule; powerBarLayout.ts exports BAR_TOUCH_MIRRORED. The waiting side needs no code: its hand and bar are outside the active side's areas. Verified by tests/unit/mirroredBar.test.ts, tests/e2e/duelInput.spec.ts (desktop) and tests/e2e/phone/duelInput.spec.ts.",
       "review_feedback": ""
     },
     {

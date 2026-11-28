@@ -1,5 +1,5 @@
 import { HAND_X, HAND_Y } from '../../core/bottle';
-import { PIXELS_PER_METER } from '../../core/constants';
+import { GAME_WIDTH, PIXELS_PER_METER } from '../../core/constants';
 import { DEFAULT_TUNING } from '../../core/tuning';
 
 /*
@@ -28,6 +28,14 @@ export const BAR_TOUCH = {
   right: BOTTLE_GRAB_LEFT,
   top: BAR_TOP - 10 - 30,
   bottom: BAR_BOTTOM + 8 + 36,
+} as const;
+
+/** The same area on Player 2's turn: the mirror image about the middle of the canvas (F062). */
+export const BAR_TOUCH_MIRRORED = {
+  left: GAME_WIDTH - BAR_TOUCH.right,
+  right: GAME_WIDTH - BAR_TOUCH.left,
+  top: BAR_TOUCH.top,
+  bottom: BAR_TOUCH.bottom,
 } as const;
 
 /** Whether the game point (`x`, `y`) is in the bar's touch area. */

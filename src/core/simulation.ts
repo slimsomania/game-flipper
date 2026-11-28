@@ -120,6 +120,11 @@ export class Simulation {
     this.setWater(locked);
   }
 
+  /** Whose turn it is in a duel (1 or 2); 1 in solo play. */
+  get activeSide(): 1 | 2 {
+    return this.duel ? this.duel.active : 1;
+  }
+
   get phase(): Phase {
     return this.currentPhase;
   }
