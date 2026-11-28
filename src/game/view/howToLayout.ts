@@ -32,7 +32,7 @@ export const HOW_TO_LAYOUT = {
     fontSize: 32,
   },
   /** The words: paragraphs stacked from `top`, wrapped at `width`, left-aligned at `left`. */
-  body: { left: CARD_LEFT + 40, top: 150, width: 640, size: 26, gap: 14, maxBottom: 625 },
+  body: { left: CARD_LEFT + 40, top: 140, width: 660, size: 26, gap: 10, maxBottom: 625 },
   /** Kept empty for the pictures (F054). */
   pictures: { left: CARD_LEFT + 720, top: 150, width: 320, height: 440 },
   /** The credit, left-aligned on its middle line, at the bottom of the card. */

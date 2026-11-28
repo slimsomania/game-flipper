@@ -150,3 +150,14 @@ test.describe('closing the card', () => {
     expect(await muteState(page)).toMatchObject(MUTED);
   });
 });
+
+test('the card shows the two-player line and every text fits inside it', async ({ page }) => {
+  await open(page);
+  await settleInput(page);
+  const boxes = await page.evaluate(() => window.__FLIPPER__!.textBounds());
+  expect(boxes.map((b) => b.text)).toContain(howToTexts('keyboard').lines[5]);
+  for (const b of boxes) {
+    expect(b.bottom - b.top, `${b.text} height`).toBeGreaterThanOrEqual(24);
+    expect(b.bottom, `${b.text} bottom`).toBeLessThanOrEqual(HOW_TO_LAYOUT.box.bottom);
+  }
+});

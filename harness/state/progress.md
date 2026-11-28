@@ -2678,3 +2678,10 @@ best-scoring fixed power (95, no error)                            55.5%        
 
 
 > [harness] session 185 · reviewer F063 · needs_review → todo · ok · 1 commit(s) · 28 tool calls · 8m 18s · ~$1.07 API-equivalent
+
+## Session 186 · builder · F063 Put the 1 Player and 2 Players buttons on the Title
+- Did: Review fix. howToText.ts line 5 now states all four design points (pick 2 Players on the Title to play a friend on one device, taking turns; same water per pair; waiting side grayed out; most points after 10 throws each wins). howToLayout.ts: body top 140, width 660, gap 10 so the card still fits without scrolling (body ends ~y 610, credit 654). Unit test asserts every point; new desktop e2e in howTo.spec.ts checks every card text is >= 24 px tall and inside the card. The Title is unchanged.
+- Verified: npm run format, typecheck, npm test 1020/1020; e2e howTo (13), twoPlayerButtons, howToFirstPlay, howToInGame and the whole phone project: 99 passed. Snap of the card at 1280x720 looked at: nothing cut off or overlapping.
+- Status: F063 → needs_review
+- Issues / follow-ups: none
+- Next: reviewer re-checks the card line and the desktop fit test.

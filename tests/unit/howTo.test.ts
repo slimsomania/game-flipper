@@ -44,7 +44,12 @@ describe('howToTexts', () => {
     for (const kind of ['keyboard', 'touch'] as const) {
       const { lines } = howToTexts(kind);
       expect(lines[5]).toMatch(/2 Players/);
-      expect(lines[5]).toMatch(/turns/);
+      expect(lines[5]).toMatch(/on the Title/);
+      expect(lines[5]).toMatch(/friend on one device/);
+      expect(lines[5]).toMatch(/taking turns/);
+      expect(lines[5]).toMatch(/same water/);
+      expect(lines[5]).toMatch(/waiting side is grayed out/);
+      expect(lines[5]).toMatch(/most points after 10 throws each wins/);
       expect(lines[lines.length - 1]).toBe('Created and designed by Vlas');
     }
   });
