@@ -40,6 +40,20 @@ describe('howToTexts', () => {
     expect(lines[lines.length - 1]).toBe('Created and designed by Vlas');
   });
 
+  it('both modes have the two-player line, after the streak and before the credit', () => {
+    for (const kind of ['keyboard', 'touch'] as const) {
+      const { lines } = howToTexts(kind);
+      expect(lines[5]).toMatch(/2 Players/);
+      expect(lines[5]).toMatch(/on the Title/);
+      expect(lines[5]).toMatch(/friend on one device/);
+      expect(lines[5]).toMatch(/taking turns/);
+      expect(lines[5]).toMatch(/same water/);
+      expect(lines[5]).toMatch(/waiting side is grayed out/);
+      expect(lines[5]).toMatch(/most points after 10 throws each wins/);
+      expect(lines[lines.length - 1]).toBe('Created and designed by Vlas');
+    }
+  });
+
   it('the two kinds differ only in the controls line', () => {
     const k = howToTexts('keyboard').lines;
     const t = howToTexts('touch').lines;
@@ -64,6 +78,20 @@ describe('how to play layout', () => {
     }
   });
 
+  it('every body fit keeps the phone minimum, starts below the close button and only gets tighter', () => {
+    expect(L.bodyFit[0]).toEqual({ size: L.body.size, gap: L.body.gap, top: L.body.top });
+    for (const [i, fit] of L.bodyFit.entries()) {
+      expect(fit.size).toBeGreaterThanOrEqual(L.minTextSize);
+      expect(fit.top).toBeGreaterThan(closeHit.bottom);
+      expect(fit.gap).toBeGreaterThan(0);
+      if (i === 0) continue;
+      const prev = L.bodyFit[i - 1]!;
+      expect(fit.size).toBeLessThanOrEqual(prev.size);
+      expect(fit.gap).toBeLessThanOrEqual(prev.gap);
+      expect(fit.top).toBeLessThanOrEqual(prev.top);
+    }
+  });
+
   it('the body column, the picture strip, the title, the close button and the credit fit and do not overlap', () => {
     const { body, pictures, title, credit } = L;
     expect(body.left + body.width).toBeLessThan(pictures.left);
@@ -85,7 +113,11 @@ describe('how to play layout', () => {
       expect(box.right - box.left).toBeGreaterThanOrEqual(88);
       expect(box.bottom - box.top).toBeGreaterThanOrEqual(88);
     }
-    const others = [hitBox(TITLE_LAYOUT.play), hitBox(MUTE_BUTTON)];
+    const others = [
+      hitBox(TITLE_LAYOUT.play),
+      hitBox(TITLE_LAYOUT.twoPlayers),
+      hitBox(MUTE_BUTTON),
+    ];
     for (const other of others) expect(overlap(howTo, other)).toBe(false);
   });
 });

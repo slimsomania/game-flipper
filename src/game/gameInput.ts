@@ -4,6 +4,7 @@ import type { Simulation } from '../core/simulation';
 import { CoalescedMoves } from './coalescedMoves';
 import { powerFromBar } from '../core/touchTap';
 import { HOME_CARD_BLOCKER_NAME } from './view/fullscreenButtonView';
+import { mirrorX } from './view/mirror';
 import { BAR_BOTTOM, BAR_TOP, inBarTouchArea } from './view/powerBarLayout';
 
 /** When a pointer event happened, in milliseconds: the browser's own time stamp, not the frame's. */
@@ -80,6 +81,10 @@ export function bindGameInput(scene: Phaser.Scene, sim: Simulation): void {
   // with its own time. Phaser's `mousemove` for the same move then must not add it again.
   const moves = new CoalescedMoves();
 
+  // F062: Player 2 is drawn mirrored, so a pointer's x is mirrored back before core sees it: the
+  // bottle at the right hand is grabbed where it is drawn, and the bar's touch area is the mirrored one.
+  const simX = (x: number): number => (sim.activeSide === 2 ? mirrorX(x) : x);
+
   scene.input.on(
     'pointerdown',
     (pointer: Phaser.Input.Pointer, currentlyOver: Phaser.GameObjects.GameObject[]) => {
@@ -89,7 +94,7 @@ export function bindGameInput(scene: Phaser.Scene, sim: Simulation): void {
       // F048: a finger that starts on the power bar sets the power and nothing else: it never
       // grabs the bottle, never throws and never skips a result. (The bar's area ends where the
       // bottle's grab area begins, so the two never compete.)
-      if (pointer.wasTouch && inBarTouchArea(pointer.x, pointer.y)) {
+      if (pointer.wasTouch && inBarTouchArea(simX(pointer.x), pointer.y)) {
         if (sim.phase === 'aiming' && !cardOpen()) {
           barTouch = true;
           sim.powerMeter.set(barPower(pointer.y));
@@ -101,7 +106,7 @@ export function bindGameInput(scene: Phaser.Scene, sim: Simulation): void {
       const source = pointer.wasTouch ? 'touch' : 'mouse';
       if (
         isLeftButton(pointer) &&
-        sim.mouse.grab(pointer.x, pointer.y, eventSeconds(pointer), source)
+        sim.mouse.grab(simX(pointer.x), pointer.y, eventSeconds(pointer), source)
       ) {
         moves.begin(eventMillis(pointer));
         return;
@@ -118,7 +123,7 @@ export function bindGameInput(scene: Phaser.Scene, sim: Simulation): void {
       return;
     }
     if (moves.covers(eventMillis(pointer))) return; // a coalesced sample already carried this move
-    sim.mouse.drag(pointer.y, eventSeconds(pointer), pointer.x);
+    sim.mouse.drag(pointer.y, eventSeconds(pointer), simX(pointer.x));
   });
   const canvas = scene.game.canvas;
   const onNativeMove = (event: PointerEvent): void => {
@@ -128,7 +133,7 @@ export function bindGameInput(scene: Phaser.Scene, sim: Simulation): void {
       sim.mouse.drag(
         scene.scale.transformY(sample.pageY),
         sample.timeStamp / 1000,
-        sample.pageX === undefined ? undefined : scene.scale.transformX(sample.pageX),
+        sample.pageX === undefined ? undefined : simX(scene.scale.transformX(sample.pageX)),
       );
     }
   };
@@ -141,7 +146,7 @@ export function bindGameInput(scene: Phaser.Scene, sim: Simulation): void {
     if (!isLeftButton(pointer)) return;
     // A touchcancel (the system took the touch away) is not a release: end the grab, throw nothing.
     if (pointer.wasCanceled) sim.mouse.cancel();
-    else sim.mouse.release(eventSeconds(pointer), pointer.y, pointer.x);
+    else sim.mouse.release(eventSeconds(pointer), pointer.y, simX(pointer.x));
   });
   scene.input.on('pointerupoutside', (pointer: Phaser.Input.Pointer) => {
     if (barTouch) {

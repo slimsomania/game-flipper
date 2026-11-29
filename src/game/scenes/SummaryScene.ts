@@ -4,7 +4,7 @@ import { saveStore } from '../storage';
 import { isFullscreen, requestPhoneFullscreen } from '../pageGuards';
 import { createFullscreenControl } from '../view/fullscreenButtonView';
 import { createMuteControl } from '../view/muteButtonView';
-import { createSummaryView, type SummaryView } from '../view/summaryView';
+import { createDuelSummaryView, createSummaryView, type SummaryView } from '../view/summaryView';
 import { quitToTitle } from './toTitle';
 
 export interface SummaryData {
@@ -43,15 +43,23 @@ export class SummaryScene extends Phaser.Scene {
     this.events.once('shutdown', () => {
       if (this.scene.get('Game')) this.scene.setVisible(true, 'Game');
     });
-    // The round's score is kept as the best here, once, when the summary opens (not on Play again).
+    // A solo round's score is kept as the best here, once, when the summary opens (not on Play again).
     const snapshot = this.sim.snapshot();
-    const { best, isNewBest } = saveStore().recordRound(snapshot.score);
-    this.view = createSummaryView(
-      this,
-      { ...snapshot, best, isNewBest },
-      (pointer) => this.playAgain(pointer),
-      () => this.toTitle(),
-    );
+    const again = (pointer?: Phaser.Input.Pointer) => this.playAgain(pointer);
+    const toTitle = () => this.toTitle();
+    if (snapshot.duel) {
+      // A duel never changes the saved best: it stays a solo record.
+      this.view = createDuelSummaryView(
+        this,
+        snapshot.duel.sides,
+        snapshot.throwsPerRound,
+        again,
+        toTitle,
+      );
+    } else {
+      const { best, isNewBest } = saveStore().recordRound(snapshot.score);
+      this.view = createSummaryView(this, { ...snapshot, best, isNewBest }, again, toTitle);
+    }
     // The Game scene's own speaker and M are deaf while it is paused underneath, so the summary
     // carries its own, in the top-right corner beside the card (not over it).
     createMuteControl(this);

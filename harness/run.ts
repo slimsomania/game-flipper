@@ -31,6 +31,7 @@ import {
   type FeatureList,
   type NextAction,
 } from './lib/features';
+import { declaredOutcome, reconcileDeclaredStatus } from './lib/featureEdit';
 import * as git from './lib/git';
 import { appendLedger, c, formatDuration, log, tail } from './lib/log';
 import { PATHS, REL } from './lib/paths';
@@ -347,6 +348,14 @@ function guardProgressLog(preHead: string): string | null {
   return 'edited earlier entries in progress.md (restored them; kept the new lines)';
 }
 
+/** The text the session appended to progress.md (run after guardProgressLog). */
+function progressAddedSince(preHead: string): string {
+  const normalize = (s: string): string => s.replace(/\r\n/g, '\n');
+  const before = normalize(git.fileAt(preHead, REL.progress) ?? '').trimEnd();
+  const after = normalize(existsSync(PATHS.progress) ? readFileSync(PATHS.progress, 'utf8') : '');
+  return after.startsWith(before) ? after.slice(before.length) : after;
+}
+
 async function runGate(number: number, cfg: HarnessConfig): Promise<{ ok: boolean; tail: string }> {
   log.step('gate: npm run format');
   await runCommand('npm run format', 5 * 60_000);
@@ -412,6 +421,12 @@ async function afterSession(
   violations.push(...guarded.violations);
   const list = guarded.list;
   const target = feature ? (list.features.find((f) => f.id === feature.id) ?? null) : null;
+  // 4b. The progress entry and the list must agree on the outcome (a missed edit blocked F063).
+  if (target && (role === 'builder' || role === 'reviewer')) {
+    const declared = declaredOutcome(progressAddedSince(preHead), role, target.id);
+    const mismatch = reconcileDeclaredStatus(target, declared, role, cfg.review);
+    if (mismatch) violations.push(mismatch);
+  }
 
   // 5. The harness's own check of the build.
   const gate =

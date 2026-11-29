@@ -6,8 +6,10 @@ import { TITLE_LAYOUT } from './titleLayout';
 import type { TitleTexts } from './titleText';
 
 export interface TitleView {
-  /** The Play button (its click and the keyboard shortcuts do the same thing). */
+  /** The 1 Player button (its click and the keyboard shortcuts do the same thing). */
   play: ButtonView;
+  /** The 2 Players button (no key of its own). */
+  twoPlayers: ButtonView;
   /** The How to play button. */
   howTo: ButtonView;
 }
@@ -22,6 +24,7 @@ export function createTitleView(
   texts: TitleTexts,
   onPlay: (pointer?: Phaser.Input.Pointer) => void,
   onHowTo: () => void,
+  onTwoPlayers: (pointer?: Phaser.Input.Pointer) => void,
 ): TitleView {
   const layout = TITLE_LAYOUT;
   const line = (y: number, content: string, size: number, color: string, bold = true) => {
@@ -49,6 +52,13 @@ export function createTitleView(
     fontSize: 48,
     onActivate: onPlay,
   });
+  const duel = createButton(scene, {
+    ...layout.twoPlayers,
+    name: 'twoPlayersButton',
+    label: texts.twoPlayersLabel,
+    fontSize: 48,
+    onActivate: onTwoPlayers,
+  });
   if (texts.startHint !== null) line(layout.startHintY, texts.startHint, 24, COLORS.muted, false);
   const howTo = createButton(scene, {
     ...layout.howTo,
@@ -61,5 +71,5 @@ export function createTitleView(
   line(layout.creditY, texts.creditLine, layout.creditSize, COLORS.muted, false);
   line(layout.controlsHintY, texts.controlsHint, 26, COLORS.text, false);
 
-  return { play: button, howTo };
+  return { play: button, twoPlayers: duel, howTo };
 }

@@ -17,6 +17,8 @@ export interface SweepPoint extends Outcome {
   power: number;
   /** Fixed steps from the release to the step that decided the outcome (the run stops there). */
   steps: number;
+  /** Where the bottle's base center is, in meters, at that deciding step (where the throw ended). */
+  x: number;
 }
 
 /** The part of a `SweepPoint` that `findWindows` reads, so hand-made lists stay short. */
@@ -72,7 +74,7 @@ export function sweepPowers(
     const outcome = sim.snapshot().outcome;
     if (!outcome)
       throw new Error(`The throw at power ${power} had no outcome after ${limit} steps`);
-    return { power, steps, ...outcome };
+    return { power, steps, x: sim.snapshot().bottle.x, ...outcome };
   });
 }
 

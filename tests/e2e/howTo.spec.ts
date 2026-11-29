@@ -29,7 +29,7 @@ async function open(page: Page): Promise<string[]> {
 async function expectTitleShowing(page: Page): Promise<void> {
   await expectOpen(page, false);
   await expect.poll(() => activeScenes(page)).toEqual(['Title']);
-  expect(await visibleTexts(page)).toContain('Play');
+  expect(await visibleTexts(page)).toContain('1 Player');
 }
 
 async function expectPlayStarts(page: Page): Promise<void> {
@@ -149,4 +149,15 @@ test.describe('closing the card', () => {
     await clickMuteButton(page);
     expect(await muteState(page)).toMatchObject(MUTED);
   });
+});
+
+test('the card shows the two-player line and every text fits inside it', async ({ page }) => {
+  await open(page);
+  await settleInput(page);
+  const boxes = await page.evaluate(() => window.__FLIPPER__!.textBounds());
+  expect(boxes.map((b) => b.text)).toContain(howToTexts('keyboard').lines[5]);
+  for (const b of boxes) {
+    expect(b.bottom - b.top, `${b.text} height`).toBeGreaterThanOrEqual(24);
+    expect(b.bottom, `${b.text} bottom`).toBeLessThanOrEqual(HOW_TO_LAYOUT.box.bottom);
+  }
 });

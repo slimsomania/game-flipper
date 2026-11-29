@@ -31,6 +31,7 @@ import {
   type FlipWindow,
   type SweepPoint,
 } from '../src/core/flipWindow';
+import { measureTableRoom, type RoomCount } from '../src/core/tableRoom';
 import { isSloshing } from '../src/core/slosh';
 import { DEFAULT_TUNING, type Tuning } from '../src/core/tuning';
 
@@ -102,6 +103,15 @@ for (const water of LEVELS) {
   );
 }
 console.log(lines.map((line) => line.trimEnd()).join('\n'));
+
+// Room on the table (F065): where throws end, for a duel's mirrored picture of the waiting bottle.
+const room = measureTableRoom(LEVELS, { sweep: (water) => sweeps.get(water) ?? [] });
+const roomRow = (label: string, c: RoomCount): string =>
+  `  ${label.padEnd(30)} ${pad(c.throws, 6)} throws: far end ${percent(c.farEndShare)}, at the waiting picture ${percent(c.atPictureShare)}`;
+console.log('');
+console.log('room on the table (17 levels, powers 0 to 100; a report, nothing is asserted):');
+console.log(roomRow('all throws', room.all));
+console.log(roomRow('inside a 1- or 2-flip window', room.inWindows));
 
 const result = runBenchmark({
   tuning,

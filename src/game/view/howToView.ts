@@ -65,17 +65,23 @@ export function createHowToView(
 
   createHowToPictures(scene, TEXT_DEPTH);
 
-  const { body, credit } = layout;
-  let top: number = body.top;
+  const { body, bodyFit, credit } = layout;
   const paragraphs = texts.lines.slice(0, -1);
-  for (const content of paragraphs) {
-    const text = scene.add
-      .text(body.left, top, content, {
-        ...font(body.size, false, COLORS.text),
-        wordWrap: { width: body.width },
-      })
-      .setDepth(TEXT_DEPTH);
-    top += text.height + body.gap;
+  // The wrap depends on the device's font, so measure: keep the first fit that ends above the credit.
+  for (const [i, fit] of bodyFit.entries()) {
+    let top: number = fit.top;
+    const placed = paragraphs.map((content) => {
+      const text = scene.add
+        .text(body.left, top, content, {
+          ...font(fit.size, false, COLORS.text),
+          wordWrap: { width: body.width },
+        })
+        .setDepth(TEXT_DEPTH);
+      top += text.height + fit.gap;
+      return text;
+    });
+    if (top - fit.gap <= body.maxBottom || i === bodyFit.length - 1) break;
+    for (const text of placed) text.destroy();
   }
   scene.add
     .text(

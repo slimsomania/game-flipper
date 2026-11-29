@@ -8,7 +8,7 @@ test('Title keeps its keyboard and mouse hints', async ({ page }) => {
   await openTitle(page, '?seed=7');
   const texts = await visibleTexts(page);
   expect(texts.some((t) => /Space: throw/.test(t) && /wheel/.test(t))).toBe(true);
-  expect(texts).toContain('or press Enter or Space');
+  expect(texts).toContain('or press Enter or Space for 1 Player');
 });
 
 test('Pause keeps its key hint', async ({ page }) => {
