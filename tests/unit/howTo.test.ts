@@ -78,6 +78,20 @@ describe('how to play layout', () => {
     }
   });
 
+  it('every body fit keeps the phone minimum, starts below the close button and only gets tighter', () => {
+    expect(L.bodyFit[0]).toEqual({ size: L.body.size, gap: L.body.gap, top: L.body.top });
+    for (const [i, fit] of L.bodyFit.entries()) {
+      expect(fit.size).toBeGreaterThanOrEqual(L.minTextSize);
+      expect(fit.top).toBeGreaterThan(closeHit.bottom);
+      expect(fit.gap).toBeGreaterThan(0);
+      if (i === 0) continue;
+      const prev = L.bodyFit[i - 1]!;
+      expect(fit.size).toBeLessThanOrEqual(prev.size);
+      expect(fit.gap).toBeLessThanOrEqual(prev.gap);
+      expect(fit.top).toBeLessThanOrEqual(prev.top);
+    }
+  });
+
   it('the body column, the picture strip, the title, the close button and the credit fit and do not overlap', () => {
     const { body, pictures, title, credit } = L;
     expect(body.left + body.width).toBeLessThan(pictures.left);

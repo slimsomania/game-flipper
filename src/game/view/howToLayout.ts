@@ -33,6 +33,17 @@ export const HOW_TO_LAYOUT = {
   },
   /** The words: paragraphs stacked from `top`, wrapped at `width`, left-aligned at `left`. */
   body: { left: CARD_LEFT + 40, top: 140, width: 660, size: 26, gap: 10, maxBottom: 625 },
+  /**
+   * Fonts differ by device (Linux falls back to a wider face than Windows, so the same words wrap
+   * onto more lines). The view tries these in order and keeps the first whose paragraphs end by
+   * `body.maxBottom`, or the last. None goes under `minTextSize` or up into the title.
+   */
+  bodyFit: [
+    { size: 26, gap: 10, top: 140 },
+    { size: 26, gap: 4, top: 136 },
+    { size: 25, gap: 4, top: 134 },
+    { size: 24, gap: 4, top: 134 },
+  ],
   /** Kept empty for the pictures (F054). */
   pictures: { left: CARD_LEFT + 720, top: 150, width: 320, height: 440 },
   /** The credit, left-aligned on its middle line, at the bottom of the card. */
