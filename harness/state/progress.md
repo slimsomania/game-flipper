@@ -2695,3 +2695,5 @@ best-scoring fixed power (95, no error)                            55.5%        
 - Status: F065 → needs_review
 - Issues / follow-ups: none
 - Next: next M11 feature.
+
+> [harness] session 187 · builder F065 · todo → needs_review · ok · verify passed · 1 commit(s) · 32 tool calls · 4m 41s · ~$0.49 API-equivalent

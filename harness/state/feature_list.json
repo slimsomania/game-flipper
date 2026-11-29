@@ -1435,7 +1435,7 @@
         "F059"
       ],
       "status": "needs_review",
-      "attempts": 0,
+      "attempts": 1,
       "notes": "SweepPoint now carries x (bottle x at the deciding step). New src/core/tableRoom.ts measureTableRoom reports far-end and waiting-picture shares over all throws and inside 1/2-flip windows; scripts/flip-windows.ts prints them before the benchmark. Unit tests in tests/unit/tableRoom.test.ts; measured: far end 1.7% / picture 1.3% overall, 0.0% / 0.0% inside windows. No tuning or table change.",
       "review_feedback": ""
     }
