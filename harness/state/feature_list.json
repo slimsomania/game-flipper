@@ -1416,7 +1416,7 @@
         "F063"
       ],
       "status": "needs_review",
-      "attempts": 0,
+      "attempts": 1,
       "notes": "Duel summary: duelSummaryTexts (summaryText.ts, pure), SUMMARY_LAYOUT.duel (summaryLayout.ts), createDuelSummaryView (summaryView.ts); SummaryScene branches on snapshot.duel and skips recordRound for a duel. Verified with unit tests, tests/e2e/duelSummary.spec.ts, phone/duelSummary.spec.ts and snaps of a draw at 1280x720 and --phone.",
       "review_feedback": ""
     },

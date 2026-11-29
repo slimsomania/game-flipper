@@ -2720,3 +2720,5 @@ best-scoring fixed power (95, no error)                            55.5%        
 - Status: F064 -> needs_review
 - Issues / follow-ups: none
 - Next: reviewer can snap a win by placing bottles through a test, or trust the phone e2e.
+
+> [harness] session 190 · builder F064 · todo → needs_review · ok · verify passed · 1 commit(s) · 40 tool calls · 13m 59s · ~$0.77 API-equivalent
