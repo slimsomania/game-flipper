@@ -1434,9 +1434,9 @@
       "depends_on": [
         "F059"
       ],
-      "status": "needs_review",
+      "status": "done",
       "attempts": 1,
-      "notes": "SweepPoint now carries x (bottle x at the deciding step). New src/core/tableRoom.ts measureTableRoom reports far-end and waiting-picture shares over all throws and inside 1/2-flip windows; scripts/flip-windows.ts prints them before the benchmark. Unit tests in tests/unit/tableRoom.test.ts; measured: far end 1.7% / picture 1.3% overall, 0.0% / 0.0% inside windows. No tuning or table change.",
+      "notes": "SweepPoint now carries x (bottle x at the deciding step). New src/core/tableRoom.ts measureTableRoom reports far-end and waiting-picture shares over all throws and inside 1/2-flip windows; scripts/flip-windows.ts prints them before the benchmark. Unit tests in tests/unit/tableRoom.test.ts; measured: far end 1.7% / picture 1.3% overall, 0.0% / 0.0% inside windows. No tuning or table change. Reviewed: session 187 verify covers the code (only harness/ changed since f51788c); npm test 1036/1036; npx tsx scripts/flip-windows.ts prints all 1717 throws far end 1.7% / picture 1.3%, inside windows 350 throws 0.0% / 0.0%, matching the progress entry (350 = the window widths summed); MIRRORED_HAND_X 10.0 m equals the waiting picture's x in waitingSideView (GAME_WIDTH - HAND_X px, table centered on screen); diff changes no tuning or table value, tests only added.",
       "review_feedback": ""
     }
   ]
