@@ -1415,9 +1415,9 @@
       "depends_on": [
         "F063"
       ],
-      "status": "needs_review",
+      "status": "done",
       "attempts": 1,
-      "notes": "Duel summary: duelSummaryTexts (summaryText.ts, pure), SUMMARY_LAYOUT.duel (summaryLayout.ts), createDuelSummaryView (summaryView.ts); SummaryScene branches on snapshot.duel and skips recordRound for a duel. Verified with unit tests, tests/e2e/duelSummary.spec.ts, phone/duelSummary.spec.ts and snaps of a draw at 1280x720 and --phone.",
+      "notes": "Duel summary: duelSummaryTexts (summaryText.ts, pure), SUMMARY_LAYOUT.duel (summaryLayout.ts), createDuelSummaryView (summaryView.ts); SummaryScene branches on snapshot.duel and skips recordRound for a duel. Verified with unit tests, tests/e2e/duelSummary.spec.ts, phone/duelSummary.spec.ts and snaps of a draw at 1280x720 and --phone. Reviewed: session 191. Harness verify after session 190 covers the code (empty diff a7cf863..HEAD outside harness/state). npm test 1041/1041; e2e duelSummary, phone/duelSummary, summary, summaryInput, bestScore, pauseActions, twoPlayerButtons all pass, plus throwaway review specs (saved best of 1 kept after a 3-point duel, Enter+Space+R together give one fresh duel, double-click Play again, P2 win at 1024x576). Win, P2-win, draw and Title-after screenshots looked at, and a real thrown 1-throw duel snapped to its Draw! summary.",
       "review_feedback": ""
     },
     {
