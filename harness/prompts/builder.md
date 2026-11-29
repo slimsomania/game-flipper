@@ -44,7 +44,7 @@ This is attempt {{ATTEMPT}} of {{MAX_ATTEMPTS}} for this feature.
 
 ## 4. Record and commit
 
-1. In `harness/state/feature_list.json`, change only your feature's `status` (to `{{DONE_STATUS}}` once every criterion is met) and its `notes` (2 to 4 sentences: what you built, where, how you verified it). The harness reverts any other change to that file.
+1. Set your feature's `status` (to `{{DONE_STATUS}}` once every criterion is met) and its `notes` (2 to 4 sentences: what you built, where, how you verified it) with the harness's tool, never by hand-editing `harness/state/feature_list.json` and never with `sed` or a line number: `npx tsx harness/feature.ts {{FEATURE_ID}} --status {{DONE_STATUS}} --notes "<notes>"`. It prints the saved status; check that it is the one you meant. The status in your progress entry's `Status:` line must be the same. The harness reverts any other change to that file.
 2. Append an entry to the end of `harness/state/progress.md` in the format below.
 3. Commit everything: `git add -A`, then `git commit -m "feat({{FEATURE_ID}}): <what you did>"`.
 4. Run `git status` to confirm the tree is clean, then end with a two-line summary. Don't start another feature.

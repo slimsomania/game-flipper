@@ -30,7 +30,7 @@ The work is in the commits `{{REVIEW_RANGE}}`: see `git log {{REVIEW_RANGE}}` an
 - **Pass:** every criterion is met and nothing is broken. Set the feature's `status` to `done` and append one line to its `notes`, starting with "Reviewed:", that names the evidence.
 - **Fail:** set `status` to `todo` and write `review_feedback` as a numbered list of concrete problems: what you did, what happened, what should happen. A builder with no context must be able to act on it. Minor polish that doesn't break a criterion is not a reason to fail; mention it in your progress entry instead.
 
-Only edit `harness/state/feature_list.json` (this feature's `status`, `notes` and `review_feedback`) and `harness/state/progress.md`. Don't fix code yourself, even when the fix is trivial; put it in the feedback. The harness reverts any other change.
+Set the feature's fields with the harness's tool, never by hand-editing `harness/state/feature_list.json` and never with `sed` or a line number. Pass: `npx tsx harness/feature.ts {{FEATURE_ID}} --status done --append-notes "Reviewed: <evidence>"`. Fail: `npx tsx harness/feature.ts {{FEATURE_ID}} --status todo --feedback - <<'EOF'` with the numbered list, then `EOF`. It prints the saved status; check it matches your verdict. Change nothing else in `harness/state/feature_list.json`, and only append to `harness/state/progress.md`. Don't fix code yourself, even when the fix is trivial; put it in the feedback. The harness reverts any other change.
 
 ## Record and commit
 

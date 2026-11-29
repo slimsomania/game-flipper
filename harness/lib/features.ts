@@ -343,7 +343,7 @@ export function guardFeatureList(input: GuardInput): GuardResult {
   return { list: result, violations };
 }
 
-function applyBuilderStatus(
+export function applyBuilderStatus(
   target: Feature,
   requested: FeatureStatus,
   review: boolean,
