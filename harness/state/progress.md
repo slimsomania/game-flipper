@@ -2713,3 +2713,10 @@ best-scoring fixed power (95, no error)                            55.5%        
 - Notes for later: (1) `tally` counts a 'timeout' outcome as "came to rest". A bottle still moving when the 5 s judge times out at the box would count as at the picture. It doesn't change today's numbers in any way that matters, but a stricter measure would leave out timeouts. (2) A fall's x is taken when the judge decides (box 0.1 m below the tabletop or off screen), so it is just past the table's end, which is all the far-end test needs.
 
 > [harness] session 189 · reviewer F065 · needs_review → done · ok · 1 commit(s) · 16 tool calls · 1m 48s · ~$0.52 API-equivalent
+
+## Session 190 · builder · F064 End a two-player game with the winner on the summary
+- Did: duelSummaryTexts in summaryText.ts (winner by points, Draw! on equal points, "Player N: X points" and "Landed N / 10" lines, no best), SUMMARY_LAYOUT.duel in summaryLayout.ts (buttons 330x88 and 210x88 at y 512), createDuelSummaryView in summaryView.ts (card, line and button helpers now shared with the solo view). SummaryScene uses it when the snapshot has a duel and does not call recordRound then; Play again, Enter, Space, R and Title work as in solo.
+- Verified: format:check, typecheck, npm test 1041/1041; e2e duelSummary (12, desktop), phone duelSummary, summary, summaryInput, bestScore, muteSummary, summaryBackground, pauseActions, phone tap/thumb/readable: all pass (one of my tests first pressed R with the pause overlay open; R is a Game-scene key, so the test now presses it before pausing). Snaps at 1280x720 and --phone of a Draw summary looked at: nothing overlaps or is cut off. A win snap was not taken (snap cannot place bottles); the phone e2e checks a win and a draw for text height, bounds, overlaps and button size.
+- Status: F064 -> needs_review
+- Issues / follow-ups: none
+- Next: reviewer can snap a win by placing bottles through a test, or trust the phone e2e.
