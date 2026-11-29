@@ -2730,3 +2730,9 @@ best-scoring fixed power (95, no error)                            55.5%        
 - Notes for later: (1) The builder's e2e for "more than the saved best" starts with no saved best (0), so it doesn't cover an existing entry; my review spec checked that with a best of 1, but no committed test covers it. (2) The phone overlap check compares texts with each other, but not the texts with the buttons (the key hint sits below the buttons; this passes today, as the screenshots show).
 
 > [harness] session 191 · reviewer F064 · needs_review → done · ok · 1 commit(s) · 23 tool calls · 7m 37s · ~$0.83 API-equivalent
+
+## Human session · 2026-11-28 · M9-M11 outside review (Copilot)
+- Copilot reviewed 3bdeffb..HEAD (M9, M10, M11) read-only with its own probes (61 tool calls). 2 findings; Claude checked both against the code.
+- Finding 1 (rejected): changing `throwsPerRound` in the tuning panel mid-duel changes the duel's length (10 to 1 during Player 1's result ends it after 2 results). Reproduced, but it is the same as solo: Round reads the length live on purpose so a tuning change applies at once, the duelSummary e2e relies on it to shorten duels, and the panel exists only in dev or with the debug URL parameter.
+- Finding 2 (fixed): an Up/Down key held through a result kept running the bar after the turn passed, so Player 2's bar moved from its kept value (50 to 88.93 in 60 steps) with no press of their own, skipping the tap step and the hold delay. Duel.endTurn() and Duel.restart() now call powerMeter.release() before restoring the other player's value; a new unit test in duel.test.ts fails without the fix. Solo is unchanged (a held key carrying into the next bottle is the same player).
+- Unconfirmed, for a human on real devices: browser key repeat across a turn change, and the mirrored bar and bottle touch areas staying apart on a 6-inch phone.

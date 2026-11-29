@@ -8,7 +8,8 @@ import type { WaterSupply } from './waterSupply';
  * (a `Round`) and their own power bar value, and both throws of a pair get the same water. The
  * Simulation tells the duel when a result ends; the duel says whose turn is next and which water
  * the next bottle has. The one PowerMeter holds the active player's value: a turn pass stores it
- * and restores the other player's.
+ * and restores the other player's. A turn pass or restart also lets go of any held Up/Down key, so
+ * a key still down from one player's turn can't run the other player's bar.
  */
 
 export type Side = 1 | 2;
@@ -84,6 +85,7 @@ export class Duel {
       this.side = 1;
       this.pair = this.takeUpcoming();
     }
+    this.meter.release();
     this.meter.set(this.powers[this.side - 1]);
     return this.pair;
   }
@@ -94,6 +96,7 @@ export class Duel {
     this.rounds[0].reset();
     this.rounds[1].reset();
     this.side = 1;
+    this.meter.release();
     this.meter.set(this.powers[0]);
     this.pair = this.takeUpcoming();
     return this.pair;

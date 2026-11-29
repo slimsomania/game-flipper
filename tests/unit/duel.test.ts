@@ -143,6 +143,22 @@ describe('duel power bars', () => {
     expect(sim.snapshot().duel?.sides[1].power).toBe(70);
   });
 
+  it('lets go of a held key when the turn passes or the duel restarts', () => {
+    // Copilot's M9-M11 review: an Up key held through Player 1's result ran Player 2's bar.
+    const sim = duel();
+    sim.powerMeter.press(1);
+    placeAndSkip(sim, FLIPPED);
+    const kept = sim.snapshot().power;
+    run(sim, 60);
+    expect(sim.snapshot().duel?.active).toBe(2);
+    expect(sim.snapshot().power).toBe(kept);
+    sim.powerMeter.press(-1);
+    sim.restartRound();
+    const restarted = sim.snapshot().power;
+    run(sim, 60);
+    expect(sim.snapshot().power).toBe(restarted);
+  });
+
   it('restartRound starts the duel over with a new pair of water', () => {
     const sim = duel({}, 11);
     const seq = waterSequence(11, 6);
