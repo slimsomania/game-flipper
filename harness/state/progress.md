@@ -2697,3 +2697,9 @@ best-scoring fixed power (95, no error)                            55.5%        
 - Next: next M11 feature.
 
 > [harness] session 187 · builder F065 · todo → needs_review · ok · verify passed · 1 commit(s) · 32 tool calls · 4m 41s · ~$0.49 API-equivalent
+
+## Session 188 · reviewer · F063 Put the 1 Player and 2 Players buttons on the Title
+- Verdict: pass
+- Evidence: Re-review after the session 185 fail. Fix commit b425d5c: howToText.ts lines[5] now states all four points of design section 6 ("Two players: pick 2 Players on the Title to play a friend on one device, taking turns. Each pair of throws gets the same water, the waiting side is grayed out, and the most points after 10 throws each wins."), in both modes; howToLayout.ts body top 140, width 660, gap 10; the unit test asserts each point; new desktop e2e in howTo.spec.ts checks every card text is >= 24 px tall and its bottom is inside the card. The tests only gained assertions. `git diff --stat f51788c HEAD -- . ':!harness/state'` shows only harness/ and tests/harness changes, so the session 187 verify pass covers this code. `npm test` 1036/1036. E2E twoPlayerButtons, title, howTo, howToFirstPlay, howToInGame, keyHintsDesktop and the whole phone project: 136/136. Snaps: Title at 1280x720 unchanged (two clear buttons, 1 Player hint); card at 1280x720 (body ends ~y 605, credit 654, body column clear of the pictures), at 1024x576 and --phone (touch text): readable, nothing cut off or overlapping. Edge case: a double click on 2 Players with an empty save opens the card once over "Player 1's turn · Throw 1 / 10", and Esc shows the duel with Player 2 grayed. No console errors.
+- Problems: none
+- Notes for later: The body column's right edge (x 800) sits 20 px left of the pictures strip (x 820); the e2e tests check the card's bottom edge but not the body/pictures gap, so a later wording change could crowd the pictures without failing a test.
