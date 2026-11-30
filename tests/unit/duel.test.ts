@@ -96,19 +96,51 @@ describe('duel books', () => {
 });
 
 describe('duel water', () => {
-  it('gives both bottles of a pair the same water, one draw per pair', () => {
-    const sim = duel({ throwsPerRound: 10 }, 7);
-    const expected = waterSequence(7, 10);
-    for (let pair = 0; pair < 10; pair++) {
-      const first = sim.snapshot();
-      expect(first.bottle.water).toBe(expected[pair]);
-      expect(first.duel?.waitingWater).toBe(expected[pair]);
-      placeAndSkip(sim, FLIPPED);
-      const second = sim.snapshot();
-      expect(second.bottle.water).toBe(expected[pair]);
-      expect(second.duel?.waitingWater).toBe(pair < 9 ? expected[pair + 1] : null);
-      placeAndSkip(sim, FLIPPED);
+  /** Play a whole duel of placed bottles; returns each player's bottles and the waiting levels shown. */
+  const playDuel = (sim: Simulation, pairs: number) => {
+    const bottles: [number[], number[]] = [[], []];
+    const shown: [(number | null)[], (number | null)[]] = [[], []];
+    for (let pair = 0; pair < pairs; pair++) {
+      for (const index of [0, 1] as const) {
+        const s = sim.snapshot();
+        expect(s.duel?.active).toBe(index + 1);
+        bottles[index].push(s.bottle.water);
+        shown[index].push(s.duel!.waitingWater);
+        placeAndSkip(sim, FLIPPED);
+      }
     }
+    return { bottles, shown };
+  };
+  const sorted = (levels: number[]) => [...levels].sort((a, b) => a - b);
+
+  it('gives both players the same levels in another order, never the same in a pair', () => {
+    // A user's playtest: with the same water in a pair, Player 2 could copy Player 1's power.
+    for (const seed of [3, 7, 11, 19, 42]) {
+      const sim = duel({ throwsPerRound: 10 }, seed);
+      const { bottles } = playDuel(sim, 10);
+      expect(bottles[0]).toEqual(waterSequence(seed, 10));
+      expect(sorted(bottles[1])).toEqual(sorted(bottles[0]));
+      bottles[0].forEach((level, i) => expect(bottles[1][i]).not.toBe(level));
+    }
+  });
+
+  it('shows on the waiting side the water that player gets next', () => {
+    const sim = duel({ throwsPerRound: 10 }, 7);
+    const { bottles, shown } = playDuel(sim, 10);
+    for (let pair = 0; pair < 10; pair++) {
+      expect(shown[0][pair]).toBe(bottles[1][pair]); // P1 aims, P2 waits for their bottle
+      expect(shown[1][pair]).toBe(pair < 9 ? bottles[0][pair + 1] : null);
+    }
+  });
+
+  it('deals more pairs when the tuning panel lengthens the duel', () => {
+    const sim = duel({ throwsPerRound: 2 }, 5);
+    placeAndSkip(sim, FLIPPED);
+    sim.setTuning({ throwsPerRound: 4 });
+    placeAndSkip(sim, FLIPPED);
+    const { bottles } = playDuel(sim, 3);
+    expect(bottles[0].every((level) => typeof level === 'number')).toBe(true);
+    expect(sim.snapshot().phase).toBe('roundOver');
   });
 
   it('lockWater gives both players the locked level', () => {
@@ -121,6 +153,12 @@ describe('duel water', () => {
     expect(sim.snapshot().duel?.waitingWater).toBe(0.9);
     placeAndSkip(sim, FLIPPED);
     expect(sim.snapshot().bottle.water).toBe(0.9);
+    // Unlocking goes back to the dealt levels: Player 2's next bottle differs from Player 1's.
+    sim.lockWater(null);
+    placeAndSkip(sim, FLIPPED);
+    const p2 = sim.snapshot().bottle.water;
+    placeAndSkip(sim, FLIPPED);
+    expect(sim.snapshot().bottle.water).not.toBe(p2);
   });
 });
 
@@ -159,9 +197,8 @@ describe('duel power bars', () => {
     expect(sim.snapshot().power).toBe(restarted);
   });
 
-  it('restartRound starts the duel over with a new pair of water', () => {
-    const sim = duel({}, 11);
-    const seq = waterSequence(11, 6);
+  it('restartRound starts the duel over with newly dealt water', () => {
+    const sim = duel({ throwsPerRound: 10 }, 11);
     placeAndSkip(sim, FLIPPED);
     sim.powerMeter.set(65);
     placeAndSkip(sim, FLIPPED);
@@ -173,8 +210,16 @@ describe('duel power bars', () => {
     expect(s.duel?.sides[0]).toMatchObject({ score: 0, landings: 0, streak: 0 });
     expect(s.duel?.sides[1]).toMatchObject({ score: 0, landings: 0, streak: 0 });
     expect(s.throwNumber).toBe(1);
-    expect(seq.slice(1)).toContain(s.bottle.water);
-    expect(s.duel?.waitingWater).toBe(s.bottle.water);
+    expect(s.duel?.waitingWater).not.toBe(s.bottle.water);
+    // The restarted duel's bottles are a new deal, not the first one again.
+    const p1: number[] = [];
+    for (let i = 0; i < 10; i++) {
+      p1.push(sim.snapshot().bottle.water);
+      placeAndSkip(sim, FLIPPED);
+      placeAndSkip(sim, FLIPPED);
+    }
+    expect(p1).not.toEqual(waterSequence(11, 10));
+    expect(sim.snapshot().phase).toBe('roundOver');
   });
 });
 
