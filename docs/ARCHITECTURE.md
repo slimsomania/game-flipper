@@ -177,7 +177,7 @@ Written by the planner (session 1, extended in sessions 87 for phones, 150 for M
 | --- | --- | --- |
 | `src/core/tuning.ts`, `table.ts`, `bottleShape.ts`, `bottle.ts`, `throw.ts`, `slosh.ts`, `replay.ts`, `offscreen.ts` | every tunable number; the table; bottle shape and mass per water level; power (0–100) → impulse and spin; sloshing water, the landing replay, the off-screen marker | F001–F003, F023–F027, F045 |
 | `src/core/outcome.ts`, `simulation.ts`, `round.ts` | judging rest and points (a cap scores `capPoints`, 5); phases, score, rounds, `updateBest`; `snapshot()` and events | F004–F013, F051 |
-| `src/core/duel.ts` (F059) | the two-player game: active player, a `Round` and a kept bar value per player, one water draw per pair, the waiting player's next water | F059, F065 |
+| `src/core/duel.ts` (F059) | the two-player game: active player, a `Round` and a kept bar value per player, the same water levels dealt to both players in different orders (`duelWater.ts`, no pair sharing a level), the waiting player's next water | F059, F065 |
 | `src/core/powerMeter.ts`, `push.ts`, `grab.ts`, `mouseControl.ts`, `touchTap.ts` | power bar; a mouse or finger push → power, one grab for both; the phone tap | F006, F011, F045, F048 |
 | `src/core/flipWindow.ts`, `difficulty.ts` | power sweeps, flip windows, the simulated-player benchmark, the cap-farming and (F065) table-room measures | F008, F020, F051, F065 |
 | `src/game/scenes/` | Boot → Title → Game (`{ players: 1 \| 2 }` from F060); Summary (a duel's winner from F064), Pause and HowTo overlays | F014, F018, F019, F053, F064 |

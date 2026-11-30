@@ -47,7 +47,7 @@ describe('howToTexts', () => {
       expect(lines[5]).toMatch(/on the Title/);
       expect(lines[5]).toMatch(/friend on one device/);
       expect(lines[5]).toMatch(/taking turns/);
-      expect(lines[5]).toMatch(/same water/);
+      expect(lines[5]).toMatch(/same bottles in a different order/);
       expect(lines[5]).toMatch(/waiting side is grayed out/);
       expect(lines[5]).toMatch(/most points after 10 throws each wins/);
       expect(lines[lines.length - 1]).toBe('Created and designed by Vlas');

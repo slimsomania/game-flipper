@@ -1,4 +1,5 @@
 import { drawWaterLevel } from './bottle';
+import { pairedOrder } from './duelWater';
 import type { Rng } from './rng';
 import type { Tuning } from './tuning';
 
@@ -44,5 +45,15 @@ export class WaterSupply {
   next(): number {
     const drawn = drawWaterLevel(this.rng, this.tuning());
     return this.lockedLevel ?? drawn;
+  }
+
+  /**
+   * The bottles of `count` duel pairs: the seed's next `count` draws for Player 1, and the same
+   * levels in another order for Player 2 (see `pairedOrder`). The lock is not applied here: the
+   * duel applies it as each bottle is handed out, so unlocking goes back to these levels.
+   */
+  deal(count: number): [number[], number[]] {
+    const first = Array.from({ length: count }, () => drawWaterLevel(this.rng, this.tuning()));
+    return [first, pairedOrder(first, this.rng)];
   }
 }

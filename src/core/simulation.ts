@@ -86,12 +86,12 @@ export class Simulation {
 
     this.table = createTable(this.world);
     this.events = new SimEvents(this.world, this.table, () => this.ticks);
-    const firstWater = this.water.next();
-    this.bottle = new Bottle(this.world, this.currentTuning, firstWater);
     this.duel =
       options.players === 2
-        ? new Duel(() => this.currentTuning, this.water, this.powerMeter, firstWater)
+        ? new Duel(() => this.currentTuning, this.water, this.powerMeter)
         : null;
+    const firstWater = this.duel ? this.duel.currentWater : this.water.next();
+    this.bottle = new Bottle(this.world, this.currentTuning, firstWater);
   }
 
   /** The books of the player whose turn it is (the only player, in solo play). */
@@ -116,7 +116,6 @@ export class Simulation {
   lockWater(level: number | null): void {
     const locked = this.water.lock(level);
     if (locked === null) return;
-    this.duel?.relock(locked);
     this.setWater(locked);
   }
 
